@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SymTB"
+version = "0.1.0"
+description = "Symmetry Tight-Binding Model computation package"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+dependencies = [
+    "numpy",
+    "sympy",
+    "scipy",
+    "matplotlib"
+]
+
+[project.scripts]
+# This section creates your command-line tools!
+# Format: "terminal-command = package.module:function"
+stb-init-from-cif = "symtb.cli:run_init_from_cif"
+stb-general = "symtb.cli:run_general"
+stb-run-diag="symtb.cli:run_diagonalization"
+stb-run-plot-band="symtb.cli:run_plot_band"
+
+[tool.setuptools.packages.find]
+# This tells the builder that your actual package code is inside 'py_src'
+where = ["py_src"]
